@@ -23,7 +23,7 @@ PBC合宿2027（2027年4月27日（火）・身延山大学 本館5F講堂・246
 - 従来の想定: 「URLを知らなければ運営ハブには辿り着けない」
 - **現在の実態**: リポジトリがpublicのため、`https://github.com/hakuto-t/pbc-camp-2027/tree/main/ops-jx9rmblg` から**誰でもGitHub上でソース・フォルダ名を直接閲覧できる**。ランダムパス名も検索エンジン非表示（noindex/robots.txt）も、GitHubリポジトリの直接閲覧に対しては無力。
 
-したがって、**運営ハブに載せてよい情報の線引き（CONTENT-GUIDE.md）を、これまで以上に厳格に守ること**。個人連絡先・全員名簿・金額原本・内部数値は引き続き一切載せない。「URLを知った第三者」だけでなく「GitHubでリポジトリ名を見つけた誰か」にも見られ得る前提で運用する。
+したがって、**運営ハブに載せてよい情報の線引き（CONTENT-GUIDE.md）を、これまで以上に厳格に守ること**。個人の電話番号・メールアドレス・住所と参加者の名簿は載せない。金額・内部の人数・運営メンバーの氏名は、運営メンバーへの全公開として運営ハブに載せる（2026-11-27 白都さんの指示。公開リポジトリで第三者にも見られ得ることを前提にした判断）。「URLを知った第三者」だけでなく「GitHubでリポジトリ名を見つけた誰か」にも見られ得る前提で運用する。
 
 より高い秘匿性が必要になった場合は、リポジトリをprivateに戻す（GitHub Pro等へのアップグレードが必要）か、Cloudflare Pages等の別ホスティングへの切替を検討する。
 
@@ -56,7 +56,7 @@ HANDOVER.md           引き継ぎメモ（Git管理外）
 3. 全HTMLの `noindex` メタ、運営ページの `no-referrer` メタ、`robots.txt` の**削除・変更禁止**
 4. `robots.txt` に個別パス（`Disallow: /ops-...`）を**書かない**（自己暴露になる）
 5. `_work/`・`HANDOVER.md` の**コミット禁止**（.gitignore済み。**リポジトリがpublicのため、コミット＝GitHub上で誰でも閲覧可能**。ローカルのGit操作前に `git status` で混入していないか必ず確認する）
-6. 個人の電話番号・メールアドレス・住所・全メンバー実名名簿・請求書等の原本・内部数値（例: 348名）を**サイトに載せない**（権限管理されたGoogle Sheetsで管理しリンクする）
+6. 個人の電話番号・メールアドレス・住所と参加者の名簿を**サイトに載せない**。内部数値（例: 348名）は参加者向けページに載せない。運営ハブには金額・内部の人数を載せてよい（CONTENT-GUIDE.md の「載せてよい情報／ダメな情報」）
 7. 運営URLを短縮URLサービス・QRコード生成サービスに**通さない**（サービス側の台帳・解析画面から漏れる）
 8. `sitemap.xml` を作らない
 
@@ -70,7 +70,8 @@ HANDOVER.md           引き継ぎメモ（Git管理外）
 ### Codex更新運用メモ（2026-07-08追記）
 
 - 白都さんからPBC合宿2027運営ハブ向けの新規情報・リンク・資料更新を受けた場合は、公開反映指示込みとして扱い、編集・チェック・commit・push・公開URL確認まで一連で進める。
-- ただし、個人連絡先・全員名簿・金額原本・内部数値・権限変更・参加者向け公開可否に迷う情報は、従来どおり確認してから反映する。
+- 個人の電話番号・メールアドレス・住所と参加者の名簿は載せない。権限変更と、参加者向けページに載せてよいか迷う情報は、確認してから反映する。金額は確認なしで運営ハブに載せてよい。
+- 白都さんの「更新して」は、運営ハブ全体を最新にする指示として扱う（手順は CONTENT-GUIDE.md の「運営ハブの運用補足」）。
 - 運営ハブのリンク集にローカル参照（PC内パス、Dropbox内パス、`_work/` 参照など）は載せない。閲覧者が開ける公開URLまたは権限設定済みのGoogle Drive共有リンクに置き換える。
 
 ### 申込状況確認・督促運用メモ（2026-07-10追記）
@@ -94,8 +95,8 @@ grep -n "ops-" index.html 404.html
 # 3) 運営ページ全部にno-referrerがあるか（出力が空ならOK）
 grep -L "no-referrer" ops-jx9rmblg/*.html ops-jx9rmblg/teams/*.html ops-jx9rmblg/tools/*.html
 
-# 4) 内部数値が漏れていないか（出力が空ならOK）
-grep -rn "348" --include="*.html" .
+# 4) 参加者向けページに内部数値が漏れていないか（出力が空ならOK。運営ハブは対象外）
+grep -rn "348" --include="*.html" . | grep -v "ops-jx9rmblg/"
 
 # 5) _work/ がコミット対象に入っていないか（出力に _work が無ければOK）
 git status --short
@@ -104,7 +105,7 @@ git status --short
 ## デプロイ手順（初回デプロイ済み・2026-07-04）
 
 1. `git init -b main` → `.gitignore`（HANDOVER.md・_work/除外）を確認した上で `git add -A` → commit
-2. `.github/workflows/static.yml` 配置（2026の `PBC合宿2026_運営資料/.github/workflows/static.yml` を流用。`branches: ["main"]` に変更、`lfs: true` は動画等がないため省略）
+2. `.github/workflows/static.yml` 配置（2026の `LIFEFUND_秀明社/02_PBC/PBC合宿2026_運営資料/.github/workflows/static.yml` を流用。`branches: ["main"]` に変更、`lfs: true` は動画等がないため省略）
 3. `gh repo create hakuto-t/pbc-camp-2027 --private --source=. --remote=origin --push` でリポジトリ作成
 4. **private リポジトリのままでは無料プランでGitHub Pagesが有効化できない**（`422: Your current plan does not support GitHub Pages for this repository`）ことが判明。白都さんの判断で `gh repo edit hakuto-t/pbc-camp-2027 --visibility public --accept-visibility-change-consequences` によりpublicへ変更（詳しい経緯・残余リスクは上記「セキュリティモデル」参照）
 5. `gh api -X POST repos/hakuto-t/pbc-camp-2027/pages -f build_type=workflow` でPages有効化
