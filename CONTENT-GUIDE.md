@@ -50,6 +50,7 @@
 | ファイル | CONTENT ID | 内容 |
 |---|---|---|
 | `index.html`（参加者） | purpose / theme / overview / program / guide / access / first / faq / cancel / contact / updated | 参加者向け全セクション。faqにAPPENDあり。**updated=フッターの最終更新日（参加者ページを編集したら必ず当日日付に書き換える）** |
+| `stay-access.html`（参加者） | intro / stay / outbound / return / checks / updated | 宿泊施設・往復の時刻と注意点。宿名・料金・時刻はこのページで管理し、診断の案内文と絞り込みは `assets/js/stay-access.js` で編集する。見た目は `assets/css/stay-access.css` だけで決まり、`site.css` は読み込まない。宿を足す・外すときは宿カード（`<article class="card">`）を直す。絞り込みの対象は `data-tags`（rail / car / spa / park / solo）で決まり、件数は自動で数える。便の時刻は行き・帰りの両方の出発地パネルにあるため、同じ便をページ内検索して全部直す。宿カードの施設写真は assets/img/hotels/ に WebP で配置し、各カードの画像パスと代替テキストを更新する。 |
 | `ops-…/index.html` | countdown / updatesList | お知らせ・開催情報・6つの入口・直近3件の更新 |
 | `ops-…/leaders.html` | actions / decisions / todos / upcoming / pages / updates | リーダー向け一覧。データは ops-config.js から生成 |
 | `ops-…/faq.html` | — | 運営メンバー向けFAQの正本Markdownに合わせる |
@@ -61,6 +62,11 @@
 | `ops-…/log.html` | howto / log | 決定事項ログ（APPEND） |
 | `ops-…/links.html` | links | リンク集カード |
 | `ops-…/teams/<slug>.html` | now / basic / site / mission / tasks / timeline / items / handover / log / links | チーム個別。now は ops-config.js の actions から自動生成（HTMLは触らない）。site は視察メモ・下見動画。logにAPPEND |
+
+### 宿泊・交通アクセスガイドの更新
+
+- 宿を追加・削除したら、先頭の「周辺の宿17施設」、料金と所要時間の説明の「全17施設」、JavaScriptが読み込めない場合にも表示される各エリア見出しの件数（`h3 > small`）を更新する。エリアボタンの初期件数（`#filters [data-area] span`）も揃える。操作中の件数は宿カードをもとに自動で数える。
+- 3月のダイヤ改正後は、HTMLの往復時刻表に加えて `assets/js/stay-access.js` の診断文（`places` と `plans`）にある時刻も照合する。富士6:49発、甲府6:43発、新宿7:45発は、それぞれの改正後の時刻を確認して更新する。
 
 ## 決定事項ログの行フォーマット
 

@@ -2,7 +2,7 @@
 
 PBC合宿2027（2027年4月27日（火）・身延山大学 本館5F講堂・246名を基準に会場レイアウトを最終調整中）の情報サイト。
 
-- **参加者向けページ**（サイトルート `index.html`）: 参加者に共有する唯一のURL
+- **参加者向けページ**（サイトルート `index.html`）: 参加者に共有する開催案内。宿泊・交通アクセスガイドへの入口
 - **運営ハブ**（`ops-jx9rmblg/` 配下）: 運営チーム限定。URLは運営メンバーにだけ共有する
 
 構築・初回デプロイ: Claude (Fable 5) 2026-07-04〜05 ／ 以後の保守・コンテンツ更新: Codex
@@ -12,6 +12,7 @@ PBC合宿2027（2027年4月27日（火）・身延山大学 本館5F講堂・246
 | 区分 | パス | 公開URL | 共有してよい相手 |
 |---|---|---|---|
 | 参加者ページ | `/index.html` | `https://hakuto-t.github.io/pbc-camp-2027/` | 参加者・LINE配信可 |
+| 宿泊・交通アクセスガイド | `/stay-access.html` | `https://hakuto-t.github.io/pbc-camp-2027/stay-access.html` | 参加者 |
 | 運営ハブ | `/ops-jx9rmblg/` | `https://hakuto-t.github.io/pbc-camp-2027/ops-jx9rmblg/` | **運営メンバーのみ** |
 
 リポジトリ: `https://github.com/hakuto-t/pbc-camp-2027`（**public**。2026-07-04にデプロイ）
@@ -31,6 +32,7 @@ PBC合宿2027（2027年4月27日（火）・身延山大学 本館5F講堂・246
 
 ```
 index.html            参加者向けページ（完全静的）
+stay-access.html      宿泊・交通アクセスガイド（専用CSS・JSはassets配下）
 404.html              404ページ
 robots.txt            全体クロール拒否（Disallow: / のみ。個別パスを書かない）
 .nojekyll             Jekyll無効化（_template.html配信に必須）
@@ -52,7 +54,7 @@ HANDOVER.md           引き継ぎメモ（Git管理外）
 ## 禁止事項（変更前に必読）
 
 1. `index.html`（参加者ページ）と `ops-jx9rmblg/` フォルダの**移動・改名禁止**（改名すると運営メンバーのブックマークが全滅する。どうしても必要なら白都さんに確認）
-2. **参加者ページ・404から運営ハブへのリンク・言及禁止**（`ops-` という文字列を index.html / 404.html に書かない）
+2. **参加者ページ・404から運営ハブへのリンク・言及禁止**（`ops-` という文字列を index.html / stay-access.html / 404.html に書かない）
 3. 全HTMLの `noindex` メタ、運営ページの `no-referrer` メタ、`robots.txt` の**削除・変更禁止**
 4. `robots.txt` に個別パス（`Disallow: /ops-...`）を**書かない**（自己暴露になる）
 5. `_work/`・`HANDOVER.md` の**コミット禁止**（.gitignore済み。**リポジトリがpublicのため、コミット＝GitHub上で誰でも閲覧可能**。ローカルのGit操作前に `git status` で混入していないか必ず確認する）
@@ -88,9 +90,10 @@ HANDOVER.md           引き継ぎメモ（Git管理外）
 ```bash
 # 1) 全HTMLにnoindexがあるか（出力が空ならOK）
 grep -L "noindex" index.html 404.html ops-jx9rmblg/*.html ops-jx9rmblg/teams/*.html ops-jx9rmblg/tools/*.html
+grep -L "noindex" stay-access.html
 
 # 2) 参加者ページ・404に運営パスが漏れていないか（出力が空ならOK）
-grep -n "ops-" index.html 404.html
+grep -n "ops-" index.html stay-access.html 404.html
 
 # 3) 運営ページ全部にno-referrerがあるか（出力が空ならOK）
 grep -L "no-referrer" ops-jx9rmblg/*.html ops-jx9rmblg/teams/*.html ops-jx9rmblg/tools/*.html
